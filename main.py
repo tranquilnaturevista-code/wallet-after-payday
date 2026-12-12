@@ -27,7 +27,11 @@ ENTRY = (
 
 
 def validate_entry(entry: str) -> None:
-    """Raise SystemExit unless *entry* satisfies the bounty gate."""
+    """Raise SystemExit unless *entry* satisfies the bounty gate.
+
+    The gate is checked on the exact string that will be written,
+    so a passing run can never emit an out-of-spec entry.txt.
+    """
     if not entry.strip():
         print("gate failure: entry is blank", file=sys.stderr)
         sys.exit(1)
